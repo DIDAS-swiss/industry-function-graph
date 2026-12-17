@@ -52,13 +52,24 @@ jobs:
             --exclude='.github/deploy-pages.yml.disabled' \
             --exclude='.github/workflows/deploy-pages.yml' \
             --exclude='.github/workflows/sync-from-accelerate.yml' \
+            --exclude='.github/workflows/editorial.yml' \
+            --exclude='/EDITORIAL_POLICY.md' \
+            --exclude='/CONTRIBUTING.md' \
+            --exclude='/AGENTS.md' \
+            --exclude='/scripts/editorial_check.py' \
             "$RUNNER_TEMP/upstream/" ./
 
-          # DIDAS owns publication and synchronization. Those workflows are
-          # intentionally not mirrored from the Accelerate source repository.
+          # DIDAS owns publication, synchronization and the editorial policy
+          # common to the DIDAS repositories. Those files are intentionally not
+          # mirrored from the Accelerate source repository.
           git checkout origin/main -- \
             '.github/workflows/deploy-pages.yml' \
-            '.github/workflows/sync-from-accelerate.yml'
+            '.github/workflows/sync-from-accelerate.yml' \
+            '.github/workflows/editorial.yml' \
+            'EDITORIAL_POLICY.md' \
+            'CONTRIBUTING.md' \
+            'AGENTS.md' \
+            'scripts/editorial_check.py'
           rm -f '.github/deploy-pages.yml.disabled'
 
       - name: Detect drift
