@@ -26,8 +26,13 @@ People follow the same rules through [CONTRIBUTING.md](CONTRIBUTING.md).
    requests (policy, section 14). A definition in `data/` is published in the
    vocabulary; a change to its wording is a change of the definition.
 5. Keep identifiers, classification codes and titles as they are.
-6. Do not present a proposal as a DIDAS position (policy, section 12).
-7. Do not merge or approve pull requests.
+6. In a mapping, the Swiss source (Swiss legislation, an official swiyu
+   specification, a Swiss Profile, or the Swiss data structure cited) is
+   authoritative. Name a European or other foreign claim set as a comparison,
+   never as the target or the authority a Swiss concept maps towards (policy,
+   sections 8 and 10).
+7. Do not present a proposal as a DIDAS position (policy, section 12).
+8. Do not merge or approve pull requests.
 
 ## Checks before a pull request
 
