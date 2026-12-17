@@ -15,8 +15,8 @@ each change upstream.
 - **Publication, synchronisation and the editorial policy** are owned by DIDAS
   and kept by the sync: `.github/workflows/deploy-pages.yml`,
   `.github/workflows/sync-from-accelerate.yml`, `.github/workflows/editorial.yml`,
-  [EDITORIAL_POLICY.md](EDITORIAL_POLICY.md), this file and
-  `scripts/editorial_check.py`.
+  [EDITORIAL_POLICY.md](EDITORIAL_POLICY.md), this file,
+  [AGENTS.md](AGENTS.md) and `scripts/editorial_check.py`.
 
 ## Language and editorial policy
 
