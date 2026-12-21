@@ -1,15 +1,15 @@
 flow_id,participation_id,role_id,party,bears_cost,gains_value,note
 eid-issuance-ch,issuer,issuer,Federal e-ID issuer,yes,indirect,"Carries the cost of the credential most other flows here depend on, while the value of verifying it falls to other parties."
 eid-issuance-ch,holder,holder,Resident,no,direct,
-eid-issuance-ch,trust-anchor,trust-anchor,Federal trust registry,yes,indirect,
+eid-issuance-ch,trust-anchor,trust-anchor,swiyu root trust anchor,yes,indirect,"Signs the trust statements about issuers and verifiers. The swiyu Trust Registry and Base Registry publish and serve statements and DID logs and decide nothing; the verifier validates the statements itself (Swiss Profile Trust; Trust Protocol 2.0, draft). Which body acts as root trust anchor, and who governs it, is not modelled here."
 eid-presentation-ch,holder,holder,Resident,no,direct,
 eid-presentation-ch,verifier,verifier,Any relying party,no,none,
 eid-presentation-ch,relying-party,relying-party,Any relying party,no,direct,
-eid-presentation-ch,trust-anchor,trust-anchor,Federal trust registry,yes,indirect,Publishes the trust information the verifier resolves against.
+eid-presentation-ch,trust-anchor,trust-anchor,swiyu root trust anchor,yes,indirect,"Signs the trust statements about issuers and verifiers. The swiyu Trust Registry and Base Registry publish and serve statements and DID logs and decide nothing; the verifier validates the statements itself (Swiss Profile Trust; Trust Protocol 2.0, draft). Which body acts as root trust anchor, and who governs it, is not modelled here."
 banking-kyc-onboarding-ch,holder,holder,Customer,no,direct,
 banking-kyc-onboarding-ch,verifier,verifier,Bank,no,none,Checks the presented electronic identity.
 banking-kyc-onboarding-ch,relying-party,relying-party,Bank,no,direct,Decides on the verified identity whether to open the relationship.
-banking-kyc-onboarding-ch,issuer,issuer,Bank,yes,direct,"Issues the reusable attestation. A later verification of it by another regulated institution is a separate flow."
+banking-kyc-onboarding-ch,issuer,issuer,Bank,yes,direct,Issues the reusable attestation. A later verification of it by another regulated institution is a separate flow.
 banking-re-kyc-ch,holder,holder,Customer,no,direct,
 banking-re-kyc-ch,verifier,verifier,Bank,no,none,Checks the attestation it issued itself earlier.
 banking-re-kyc-ch,relying-party,relying-party,Bank,no,direct,"Issuer, verifier and relying party are the same institution, which is why this flow needs nobody else's cooperation."
@@ -19,7 +19,7 @@ banking-password-reset-ch,verifier,verifier,Bank,no,none,
 banking-password-reset-ch,relying-party,relying-party,Bank,no,direct,
 banking-age-of-majority-ch,holder,holder,Customer,no,direct,
 banking-age-of-majority-ch,verifier,verifier,Bank,no,none,
-banking-age-of-majority-ch,relying-party,relying-party,Bank,no,direct,Establishes legal capacity from the verified date of birth. No credential is issued for that conclusion.
+banking-age-of-majority-ch,relying-party,relying-party,Bank,no,direct,"Establishes majority from the verified date of birth and checks, in its own context, capacity of judgement and any restriction by an adult protection measure before treating the customer as having full legal capacity (ZGB Art. 13, 17, 19d). No credential is issued for that conclusion."
 education-matura-issuance-ch,holder,holder,Graduate,no,direct,
 education-matura-issuance-ch,verifier,verifier,Upper-secondary school,no,none,Checks the graduate's electronic identity before issuing to it.
 education-matura-issuance-ch,issuer,issuer,Upper-secondary school,yes,indirect,Bears the issuing cost; what it gets back is fewer requests for duplicate copies.
@@ -48,14 +48,14 @@ egov-portal-ch,verifier,verifier,Public administration,no,none,
 egov-portal-ch,relying-party,relying-party,Public administration,no,direct,
 egov-portal-ch,issuer,issuer,Public administration,yes,direct,"The body that issues the entitlement attestation and the body that relies on the electronic identity are both the state, so the investment returns to the party making it."
 supplier-qualification-pharma,holder-supplier,holder,Supplier,no,direct,
-supplier-qualification-pharma,verifier,verifier,Buying organisation,no,none,Checks the GMP certification the supplier presents.
+supplier-qualification-pharma,verifier,verifier,Buying organisation,no,none,Checks the GMP certificate the supplier presents.
 supplier-qualification-pharma,relying-party,relying-party,Buying organisation,no,direct,
 supplier-qualification-pharma,issuer-buyer,issuer,Buying organisation,yes,direct,Records its own qualification decision in verifiable form so that an auditor can check it later.
 supplier-qualification-pharma,holder-buyer,holder,Buying organisation,no,direct,
-supplier-qualification-pharma,trust-anchor,trust-anchor,Accreditation body,yes,indirect,Accredits the certification bodies whose certificates the buying organisation relies on.
+supplier-qualification-pharma,trust-anchor,trust-anchor,Competent authority (Swissmedic),yes,indirect,"GMP certificates are issued by the competent authority after an inspection, not by an accredited certification body; the buying organisation recognises them by their issuing authority. Recognition criteria differ from the aerospace flow."
 supplier-qualification-aerospace,holder-supplier,holder,Supplier,no,direct,
-supplier-qualification-aerospace,verifier,verifier,Buying organisation,no,none,Checks the quality accreditations the supplier presents.
+supplier-qualification-aerospace,verifier,verifier,Buying organisation,no,none,Checks the quality certificates the supplier presents.
 supplier-qualification-aerospace,relying-party,relying-party,Buying organisation,no,direct,
 supplier-qualification-aerospace,issuer-buyer,issuer,Buying organisation,yes,direct,
 supplier-qualification-aerospace,holder-buyer,holder,Buying organisation,no,direct,
-supplier-qualification-aerospace,trust-anchor,trust-anchor,Accreditation body,yes,indirect,
+supplier-qualification-aerospace,trust-anchor,trust-anchor,Accreditation body,yes,indirect,"Accredits the certification bodies whose certificates the buying organisation relies on (ISO/IEC 17000:2020, 7.7)."
