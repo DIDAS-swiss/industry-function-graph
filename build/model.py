@@ -364,23 +364,52 @@ class Model:
             out[key.strip()] = value.strip()
         return out
 
-    def context_compatible(self, provided, required):
-        """Every constraint the requirement states must be met by the provision.
+    def context_match(self, provided, required):
+        """How a provision's context meets a requirement's: "confirmed",
+        "candidate" or "conflict".
 
-        A requirement that states nothing is met by anything, and a provision
-        that states nothing is assumed to be unconstrained. That is the loosest
-        reading, and it is the right default while the context vocabulary is
-        still small: the shape is here so jurisdiction, assurance level or
-        governing authority can be added without changing the interface model.
+        confirmed  the provision states every key the requirement states, with
+                   the same value (or the requirement states nothing)
+        conflict   the provision states a key the requirement states, with a
+                   different value
+        candidate  no conflict, but the provision omits a key the requirement
+                   states, for example the register jurisdiction or the
+                   governing authority
+
+        A candidate can name a possible supplier; it does not establish that
+        the supplier covers the jurisdiction or authority the relying party
+        needs. How old a credential is when it is presented is a check of the
+        relying party at presentation time; a static composition edge cannot
+        establish it, and it is not a context key.
         """
         wanted = self.parse_context(required)
         if not wanted:
-            return True
+            return "confirmed"
         given = self.parse_context(provided)
-        for key, value in wanted.items():
-            if key in given and given[key] != value:
-                return False
-        return True
+        if any(key in given and given[key] != value for key, value in wanted.items()):
+            return "conflict"
+        if all(key in given for key in wanted):
+            return "confirmed"
+        return "candidate"
+
+    def context_compatible(self, provided, required):
+        """Every constraint the requirement states is met, or left open, by the provision.
+
+        A requirement that states nothing is met by anything, and a provision
+        that states nothing is assumed to be unconstrained. That is the loosest
+        reading, used to find candidate suppliers while the context vocabulary
+        is still small: the shape is here so jurisdiction, assurance level or
+        governing authority can be added without changing the interface model.
+        Whether a match is confirmed or only a candidate is context_match().
+        """
+        return self.context_match(provided, required) != "conflict"
+
+    def match_status(self, provision, requirement):
+        """None if the provision does not satisfy the requirement; otherwise
+        "confirmed" or "candidate" (context_match)."""
+        if not self.satisfies(provision, requirement):
+            return None
+        return self.context_match(provision.get("context", ""), requirement.get("context", ""))
 
     # ==================================================================
     # Composition
