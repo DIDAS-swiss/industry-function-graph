@@ -39,6 +39,9 @@ jobs:
       # The fourteen questions the graph exists to answer, as acceptance tests.
       # A refactor that quietly breaks composability fails here rather than
       # being noticed when someone tries to use the graph.
+      - name: Run the unit tests
+        run: python3 -m unittest discover -s tests
+
       - name: Answer the acceptance queries
         run: python3 build/queries.py --check
 
