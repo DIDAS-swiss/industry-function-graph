@@ -38,7 +38,7 @@ Each pattern carries a classification and an interface. The interface is what co
 An issuing authority identifies a person and issues a state electronic identity into their wallet.
 
 - Requires: —
-- Provides: **Electronic identity held (subject, as Electronic identity credential)**
+- Provides: **Electronic identity held (subject, as Electronic identity credential)**, Age evidence available (subject, as Electronic identity credential)
 - Enables: Age threshold verification, Identity verification
 - Primary function: Certification and attestation
 - Supporting functions: Identity proofing, Records management, Regulatory compliance
@@ -69,12 +69,12 @@ A relying party checks presented evidence of an education or training qualificat
 - Realises stage: Hire to retire — Check right to work and qualifications
 - Realised by: Swiss university immatriculation, Employee onboarding
 
-### Accreditation verification
+### Conformity evidence verification
 
-A relying party evaluates an organisation's presented accreditation evidence and establishes, under the policy that applies to the interaction, that the required accreditation is present and current.
+A relying party evaluates an organisation's presented conformity evidence and establishes, under the policy that applies to the interaction, that the required certification is present and current and its issuer recognised.
 
-- Requires: Accreditation evidence available (organisation)
-- Provides: **Accreditation verified (organisation)**
+- Requires: Conformity evidence available (organisation)
+- Provides: **Conformity evidence verified (organisation)**
 - Enables: Supplier qualification
 - Primary function: Audit and assurance
 - Applies in: 2100 Manufacture of pharmaceuticals, medicinal chemical and botanical products, 3030 Manufacture of air and spacecraft and related machinery · single section · cross-division · cross-class
@@ -85,7 +85,7 @@ A relying party evaluates an organisation's presented accreditation evidence and
 
 A relying party establishes that the subject satisfies a stated age threshold, without requiring disclosure of the date of birth or of the subject's identity.
 
-- Requires: Identity evidence available (subject)
+- Requires: Age evidence available (subject)
 - Provides: **Age threshold established (subject)**
 - Primary function: Eligibility verification
 - Supporting functions: Regulatory compliance
@@ -197,9 +197,9 @@ A public administration grants a resident access to an online service and establ
 
 ### Supplier qualification
 
-A buying organisation decides that a supplier with verified accreditations is eligible to be contracted, and records the decision.
+A buying organisation decides, on verified conformity evidence and its own criteria, that a supplier is eligible to be contracted, and records the decision.
 
-- Requires: Accreditation verified (organisation)
+- Requires: Conformity evidence verified (organisation)
 - Provides: **Supplier qualified (organisation)**, Supplier qualification evidence held (organisation, as Supplier qualification record)
 - Primary function: Sourcing and procurement
 - Supporting functions: Product compliance, Quality assurance, Supply chain traceability, Regulatory compliance
@@ -350,16 +350,16 @@ A resident authenticates to a public-administration service portal and discloses
 
 A pharmaceutical manufacturer qualifies a supplier against GMP certification.
 
-- Realises: Accreditation verification → Supplier qualification
+- Realises: Conformity evidence verification → Supplier qualification
 - Context: 2100 Manufacture of pharmaceuticals, medicinal chemical and botanical products · CH
 - Maturity: exploratory
-- Credentials: Quality accreditation certificate, Supplier qualification record
+- Credentials: Certificate of conformity, Supplier qualification record
 
 ### Aerospace supplier qualification
 
 An aerospace manufacturer qualifies a supplier against quality accreditations. The same pattern as the pharmaceutical flow, a different sector.
 
-- Realises: Accreditation verification → Supplier qualification
+- Realises: Conformity evidence verification → Supplier qualification
 - Context: 3030 Manufacture of air and spacecraft and related machinery · CH
 - Maturity: exploratory
-- Credentials: Quality accreditation certificate, Supplier qualification record
+- Credentials: Certificate of conformity, Supplier qualification record
