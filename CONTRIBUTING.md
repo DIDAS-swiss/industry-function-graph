@@ -3,8 +3,12 @@
 This repository is the DIDAS publication of the Industry Function Graph. The
 canonical source is
 [Accelerate-GmbH/industry-function-graph](https://github.com/Accelerate-GmbH/industry-function-graph).
-The workflow `sync-from-accelerate.yml` mirrors it and opens a pull request for
-each change upstream.
+The workflow `sync-from-accelerate.yml` mirrors it hourly: it validates the
+synchronised tree, opens a pull request for the change, merges that pull request
+once GitHub reports it mergeable, and then runs Validate and Deploy Pages on
+`main`. A tree that fails validation is not committed and the run fails, so a
+person looks at it. The merged pull requests are the record of what was taken
+from upstream and when.
 
 ## Where a change goes
 
