@@ -975,15 +975,15 @@ cond:accreditation-evidence-available
     a ifm:EvidenceCondition, skos:Concept ;
     skos:inScheme scheme:ifm-conditions ;
     skos:topConceptOf scheme:ifm-conditions ;
-    skos:prefLabel "Accreditation evidence available"@en ;
-    skos:definition "Evidence that an organisation meets a published standard can be presented and checked - a quality, conformity or sector accreditation."@en ;
+    skos:prefLabel "Conformity evidence available"@en ;
+    skos:definition "Evidence that an organisation, product or process fulfils specified requirements can be presented and checked, such as a certificate issued by a certification body or a competent authority (ISO/IEC 17000:2020, 7.6). The accreditation of the certification body (7.7) is a separate fact about that body, resolved through the trust anchor."@en ;
     skos:narrower cond:supplier-accreditation-held .
 
 cond:supplier-accreditation-held
     a ifm:EvidenceCondition, skos:Concept ;
     skos:inScheme scheme:ifm-conditions ;
-    skos:prefLabel "Supplier accreditation held"@en ;
-    skos:definition "The supplier holds current quality, conformity or sector accreditations in verifiable form."@en ;
+    skos:prefLabel "Supplier certification held"@en ;
+    skos:definition "The supplier holds current certificates of conformity, such as ISO 9001 or a GMP certificate, in verifiable form."@en ;
     skos:broader cond:accreditation-evidence-available ;
     ifm:substantiatedBy cred:quality-accreditation-certificate .
 
@@ -1037,8 +1037,8 @@ cond:accreditation-verified
     a ifm:FactCondition, skos:Concept ;
     skos:inScheme scheme:ifm-conditions ;
     skos:topConceptOf scheme:ifm-conditions ;
-    skos:prefLabel "Accreditation verified"@en ;
-    skos:definition "The relying party has evaluated presented accreditation evidence and established, under the verification and acceptance policy that applies to the interaction, that the required accreditation is present and current. Checking a signature is one input to that conclusion and does not reach it alone."@en .
+    skos:prefLabel "Conformity evidence verified"@en ;
+    skos:definition "The relying party has evaluated presented conformity evidence and established, under the verification and acceptance policy that applies to the interaction, that the required certification is present and current and that its issuer is recognised for it (for a certification body, through its accreditation). Checking a signature is one input to that conclusion and does not reach it alone."@en .
 
 cond:age-threshold-established
     a ifm:FactCondition, skos:Concept ;
@@ -1052,7 +1052,7 @@ cond:legal-capacity-established
     skos:inScheme scheme:ifm-conditions ;
     skos:topConceptOf scheme:ifm-conditions ;
     skos:prefLabel "Legal capacity established"@en ;
-    skos:definition "The relying party has established that the subject may contract in their own right. Reached from verified attributes rather than from a credential issued for the purpose."@en .
+    skos:definition "The relying party has established that the subject may contract in their own right. Under the Swiss Civil Code this needs majority and capacity of judgement and no restriction by an adult protection measure (ZGB Art. 13, 14, 16, 17, 19d). A verified date of birth establishes majority only; the relying party checks the other elements in its own context. Not attested by a credential issued for the purpose."@en .
 
 cond:customer-relationship-open
     a ifm:RelationshipCondition, skos:Concept ;
@@ -1094,7 +1094,7 @@ cond:supplier-qualified
     skos:inScheme scheme:ifm-conditions ;
     skos:topConceptOf scheme:ifm-conditions ;
     skos:prefLabel "Supplier qualified"@en ;
-    skos:definition "The buying organisation has decided that the supplier is eligible to be contracted."@en .
+    skos:definition "The buying organisation has decided that the supplier is eligible to be contracted. The decision is the buyer's own, taken on verified conformity evidence and its own criteria; it is not established by the certificate."@en .
 
 cond:patient-record-linked
     a ifm:OutcomeCondition, skos:Concept ;
@@ -1102,6 +1102,14 @@ cond:patient-record-linked
     skos:topConceptOf scheme:ifm-conditions ;
     skos:prefLabel "Patient record linked"@en ;
     skos:definition "The clinician has bound the person in front of them to the correct medical record."@en .
+
+cond:age-evidence-available
+    a ifm:EvidenceCondition, skos:Concept ;
+    skos:inScheme scheme:ifm-conditions ;
+    skos:topConceptOf scheme:ifm-conditions ;
+    skos:prefLabel "Age evidence available"@en ;
+    skos:definition "Evidence from which a stated age threshold follows can be presented and checked: an age attestation for a threshold at least as strict as the one required, or a credential carrying the date of birth. The relying party checks that the evidence is bound to the person presenting it, is current and meets the assurance the interaction needs. Says nothing about the subject's identity."@en ;
+    ifm:substantiatedBy cred:eid-credential .
 
 ######################################################################
 # Interface - Subject roles
@@ -1143,11 +1151,11 @@ req:accreditation-verification-accreditation-evidence
     ifm:condition cond:accreditation-evidence-available ;
     ifm:subjectRole srole:organisation .
 
-req:age-threshold-verification-identity-evidence
+req:age-threshold-verification-age-evidence
     a ifm:Requirement ;
-    ifm:condition cond:identity-evidence-available ;
+    ifm:condition cond:age-evidence-available ;
     ifm:subjectRole srole:subject ;
-    skos:scopeNote "The evidence carries the age attribute; what is required is that it can be presented, not that the subject is identified."@en .
+    skos:scopeNote "Age evidence, not identity evidence: an age attestation with a suitable threshold meets it as well as a credential carrying the date of birth. Holder binding, currency and assurance are checked by the relying party."@en .
 
 req:due-diligence-onboarding-identity
     a ifm:Requirement ;
@@ -1354,6 +1362,13 @@ prov:supplier-qualification-qualification-record
     ifm:condition cond:supplier-qualification-evidence-held ;
     ifm:subjectRole srole:organisation ;
     ifm:evidenceType cred:supplier-qualification-record .
+
+prov:eid-issuance-date-of-birth
+    a ifm:Provision ;
+    ifm:condition cond:age-evidence-available ;
+    ifm:subjectRole srole:subject ;
+    ifm:evidenceType cred:eid-credential ;
+    skos:scopeNote "The e-ID carries the date of birth, so it is one source of age evidence; an age attestation for a suitable threshold is another."@en .
 
 req:stage-order-to-cash-establish-relationship-identity-verified
     a ifm:Requirement ;
@@ -1743,7 +1758,7 @@ uc:eid-issuance
     ifm:sectionScope ifm:SingleSection ;
     ifm:divisionScope ifm:SingleDivision ;
     ifm:classScope ifm:SingleClass ;
-    ifm:provides prov:eid-issuance-eid ;
+    ifm:provides prov:eid-issuance-eid, prov:eid-issuance-date-of-birth ;
     ifm:enables uc:age-threshold-verification, uc:identity-verification ;
     ifm:realisedBy flow:eid-issuance-ch ;
     ifm:valueDriver driver:reach-and-inclusion, driver:fraud-risk-reduction, driver:data-minimisation, driver:friction-reduction ;
@@ -1792,8 +1807,8 @@ uc:qualification-verification
 
 uc:accreditation-verification
     a ifm:UseCasePattern, ifm:ComposableElement ;
-    rdfs:label "Accreditation verification"@en ;
-    dct:description "A relying party evaluates an organisation's presented accreditation evidence and establishes, under the policy that applies to the interaction, that the required accreditation is present and current."@en ;
+    rdfs:label "Conformity evidence verification"@en ;
+    dct:description "A relying party evaluates an organisation's presented conformity evidence and establishes, under the policy that applies to the interaction, that the required certification is present and current and its issuer recognised."@en ;
     ifm:appliesToSector sector:ISIC-2100, sector:ISIC-3030 ;
     ifm:primaryFunction func:audit-and-assurance ;
     ifm:realisesStage stage:procure-to-pay-check-accreditations ;
@@ -1819,7 +1834,7 @@ uc:age-threshold-verification
     ifm:sectionScope ifm:CrossSection ;
     ifm:divisionScope ifm:CrossDivision ;
     ifm:classScope ifm:CrossClass ;
-    ifm:requires req:age-threshold-verification-identity-evidence ;
+    ifm:requires req:age-threshold-verification-age-evidence ;
     ifm:provides prov:age-threshold-verification-age ;
     ifm:realisedBy flow:hospitality-age-check-ch, flow:retail-age-check-ch ;
     ifm:valueDriver driver:data-minimisation, driver:fraud-risk-reduction, driver:friction-reduction ;
@@ -1999,7 +2014,7 @@ uc:public-service-access
 uc:supplier-qualification
     a ifm:UseCasePattern, ifm:ComposableElement ;
     rdfs:label "Supplier qualification"@en ;
-    dct:description "A buying organisation decides that a supplier with verified accreditations is eligible to be contracted, and records the decision."@en ;
+    dct:description "A buying organisation decides, on verified conformity evidence and its own criteria, that a supplier is eligible to be contracted, and records the decision."@en ;
     ifm:appliesToSector sector:ISIC-2100, sector:ISIC-3030 ;
     ifm:primaryFunction func:sourcing-and-procurement ;
     ifm:executesFunction func:product-compliance, func:quality-assurance, func:supply-chain-traceability, func:regulatory-compliance ;
@@ -2191,9 +2206,10 @@ flow:supplier-qualification-pharma
     ifm:realisesUseCase uc:accreditation-verification, uc:supplier-qualification ;
     ifm:sectorContext sector:ISIC-2100 ;
     ifm:jurisdiction "CH" ;
-    ifm:participation part:supplier-qualification-pharma-holder-supplier, part:supplier-qualification-pharma-verifier, part:supplier-qualification-pharma-relying-party, part:supplier-qualification-pharma-issuer-buyer, part:supplier-qualification-pharma-holder-buyer, part:supplier-qualification-pharma-trust-anchor ;
-    ifm:costValueAsymmetry "true"^^xsd:boolean ;
-    ifm:maturity ifm:Exploratory .
+    ifm:participation part:supplier-qualification-pharma-holder-supplier, part:supplier-qualification-pharma-verifier, part:supplier-qualification-pharma-relying-party, part:supplier-qualification-pharma-issuer-buyer, part:supplier-qualification-pharma-holder-buyer ;
+    ifm:costValueAsymmetry "false"^^xsd:boolean ;
+    ifm:maturity ifm:Exploratory ;
+    skos:scopeNote "The GMP certificate the supplier presents is issued by the competent authority, Swissmedic, after an inspection, not by an accredited certification body, so no accreditation body takes the trust anchor role here; the buying organisation recognises the certificate by its issuing authority under the Therapeutic Products Act. Issuance of the certificate is a flow outside this repository. Recognition criteria differ from the aerospace flow."@en .
 
 flow:supplier-qualification-aerospace
     a ifm:Flow ;
@@ -2229,9 +2245,10 @@ part:eid-issuance-ch-trust-anchor
     a ifm:Participation ;
     ifm:inFlow flow:eid-issuance-ch ;
     ifm:trustRole role:trust-anchor ;
-    ifm:party "Federal trust registry"@en ;
+    ifm:party "swiyu root trust anchor"@en ;
     ifm:bearsCost "true"^^xsd:boolean ;
-    ifm:gainsValue "indirect" .
+    ifm:gainsValue "indirect" ;
+    skos:scopeNote "Signs the trust statements about issuers and verifiers. The swiyu Trust Registry and Base Registry publish and serve statements and DID logs and decide nothing; the verifier validates the statements itself (Swiss Profile Trust; Trust Protocol 2.0, draft). Which body acts as root trust anchor, and who governs it, is not modelled here."@en .
 
 part:eid-presentation-ch-holder
     a ifm:Participation ;
@@ -2263,10 +2280,10 @@ part:eid-presentation-ch-trust-anchor
     a ifm:Participation ;
     ifm:inFlow flow:eid-presentation-ch ;
     ifm:trustRole role:trust-anchor ;
-    ifm:party "Federal trust registry"@en ;
+    ifm:party "swiyu root trust anchor"@en ;
     ifm:bearsCost "true"^^xsd:boolean ;
     ifm:gainsValue "indirect" ;
-    skos:scopeNote "Publishes the trust information the verifier resolves against."@en .
+    skos:scopeNote "Signs the trust statements about issuers and verifiers. The swiyu Trust Registry and Base Registry publish and serve statements and DID logs and decide nothing; the verifier validates the statements itself (Swiss Profile Trust; Trust Protocol 2.0, draft). Which body acts as root trust anchor, and who governs it, is not modelled here."@en .
 
 part:banking-kyc-onboarding-ch-holder
     a ifm:Participation ;
@@ -2396,7 +2413,7 @@ part:banking-age-of-majority-ch-relying-party
     ifm:party "Bank"@en ;
     ifm:bearsCost "false"^^xsd:boolean ;
     ifm:gainsValue "direct" ;
-    skos:scopeNote "Establishes legal capacity from the verified date of birth. No credential is issued for that conclusion."@en .
+    skos:scopeNote "Establishes majority from the verified date of birth and checks, in its own context, capacity of judgement and any restriction by an adult protection measure before treating the customer as having full legal capacity (ZGB Art. 13, 17, 19d). No credential is issued for that conclusion."@en .
 
 part:education-matura-issuance-ch-holder
     a ifm:Participation ;
@@ -2662,7 +2679,7 @@ part:supplier-qualification-pharma-verifier
     ifm:party "Buying organisation"@en ;
     ifm:bearsCost "false"^^xsd:boolean ;
     ifm:gainsValue "none" ;
-    skos:scopeNote "Checks the GMP certification the supplier presents."@en ;
+    skos:scopeNote "Checks the GMP certificate the supplier presents."@en ;
     ifm:verifiesCredential cred:quality-accreditation-certificate .
 
 part:supplier-qualification-pharma-relying-party
@@ -2692,15 +2709,6 @@ part:supplier-qualification-pharma-holder-buyer
     ifm:gainsValue "direct" ;
     ifm:holdsCredential cred:supplier-qualification-record .
 
-part:supplier-qualification-pharma-trust-anchor
-    a ifm:Participation ;
-    ifm:inFlow flow:supplier-qualification-pharma ;
-    ifm:trustRole role:trust-anchor ;
-    ifm:party "Accreditation body"@en ;
-    ifm:bearsCost "true"^^xsd:boolean ;
-    ifm:gainsValue "indirect" ;
-    skos:scopeNote "Accredits the certification bodies whose certificates the buying organisation relies on."@en .
-
 part:supplier-qualification-aerospace-holder-supplier
     a ifm:Participation ;
     ifm:inFlow flow:supplier-qualification-aerospace ;
@@ -2717,7 +2725,7 @@ part:supplier-qualification-aerospace-verifier
     ifm:party "Buying organisation"@en ;
     ifm:bearsCost "false"^^xsd:boolean ;
     ifm:gainsValue "none" ;
-    skos:scopeNote "Checks the quality accreditations the supplier presents."@en ;
+    skos:scopeNote "Checks the quality certificates the supplier presents."@en ;
     ifm:verifiesCredential cred:quality-accreditation-certificate .
 
 part:supplier-qualification-aerospace-relying-party
@@ -2752,7 +2760,8 @@ part:supplier-qualification-aerospace-trust-anchor
     ifm:trustRole role:trust-anchor ;
     ifm:party "Accreditation body"@en ;
     ifm:bearsCost "true"^^xsd:boolean ;
-    ifm:gainsValue "indirect" .
+    ifm:gainsValue "indirect" ;
+    skos:scopeNote "Accredits the certification bodies whose certificates the buying organisation relies on (ISO/IEC 17000:2020, 7.7)."@en .
 
 ######################################################################
 # Realisation - Credential types and trust roles
@@ -2764,7 +2773,7 @@ cred:eid-credential
     skos:topConceptOf scheme:ifm-credential-types ;
     skos:prefLabel "Electronic identity credential"@en ;
     skos:definition "The state-issued electronic identity, held in a wallet and presented with selective disclosure. In Switzerland the EID under the E-ID Act (BGEID) of 20 December 2024: issued by fedpol through the federal trust infrastructure (Art. 13), carrying official name, given names, date of birth, sex, place of origin, place of birth, nationality, facial image and the AHV number (Art. 15 para. 1). Art. 10 para. 1 requires that the holder be able to determine which parts of it, and which information derived from them, reach the verifier. No claim schema is recorded here: the statute states the content and this repository has not read a published schema document."@en ;
-    ifm:substantiates cond:eid-held, cond:identity-evidence-available ;
+    ifm:substantiates cond:eid-held, cond:identity-evidence-available, cond:age-evidence-available ;
     ifm:credentialFormat "SD-JWT VC" ;
     ifm:trustFramework "swiyu" ;
     ifm:protocolProfile "swiss-profile-issuance:1.0.0, swiss-profile-verification:1.0.0" ;
@@ -2838,8 +2847,8 @@ cred:quality-accreditation-certificate
     a ifm:CredentialType, skos:Concept ;
     skos:inScheme scheme:ifm-credential-types ;
     skos:topConceptOf scheme:ifm-credential-types ;
-    skos:prefLabel "Quality accreditation certificate"@en ;
-    skos:definition "An accredited body's certificate that an organisation meets a standard - ISO 9001, GMP, sector conformity schemes."@en ;
+    skos:prefLabel "Certificate of conformity"@en ;
+    skos:definition "A certificate that an organisation meets a standard, such as ISO 9001 from an accredited certification body or a GMP certificate from a competent authority."@en ;
     ifm:substantiates cond:supplier-accreditation-held ;
     ifm:credentialFormat "W3C VCDM 2.0" ;
     ifm:semanticModel "UNTP Digital Conformity Credential" ;
@@ -3040,7 +3049,10 @@ prior:self-declaration
 ######################################################################
 
 prov:eid-issuance-eid
-    ifm:satisfies req:identity-verification-identity-evidence, req:age-threshold-verification-identity-evidence .
+    ifm:satisfies req:identity-verification-identity-evidence .
+
+prov:eid-issuance-date-of-birth
+    ifm:satisfies req:age-threshold-verification-age-evidence .
 
 prov:identity-verification-identity
     ifm:satisfies req:due-diligence-onboarding-identity, req:credential-recovery-reidentification-identity, req:legal-capacity-reidentification-identity, req:education-qualification-issuance-identity, req:tertiary-admission-identity, req:employment-engagement-identity, req:patient-record-matching-identity, req:public-service-access-identity .

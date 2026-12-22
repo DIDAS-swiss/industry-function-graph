@@ -45,9 +45,10 @@ The same two upstream patterns feed a different downstream one. Neither the issu
 
 One step: age verification is not identity verification, and the interface says so - it consumes identity evidence and provides an attribute, never an identity.
 
-**Electronic identity held** → `age-threshold-verification` → **Age threshold established**
+**Electronic identity held** → `eid-issuance` → `age-threshold-verification` → **Age threshold established**
 
-- `age-threshold-verification` — needs Identity evidence available; provides Age threshold established
+- `eid-issuance` — needs nothing; provides Electronic identity held
+- `age-threshold-verification` — needs Age evidence available; provides Age threshold established
 
 ## Alternative evidence for one requirement
 
@@ -93,7 +94,7 @@ Candidates for editorial review, not decisions. Two patterns are reported when t
 
 **`eid-issuance` ~ `education-qualification-issuance`** (overlap)
 
-- `eid-issuance` needs nothing; provides Electronic identity held
+- `eid-issuance` needs nothing; provides Electronic identity held, Age evidence available
 - `education-qualification-issuance` needs Identity verified; provides Upper-secondary qualification held
 
 ## Gaps
@@ -102,7 +103,7 @@ Where the classification and the ecosystem do not yet meet.
 
 ### Requirements with no upstream provider
 
-- `accreditation-verification` requires **Accreditation evidence available** — no use case here provides it
+- `accreditation-verification` requires **Conformity evidence available** — no use case here provides it
 
 ### Principal outcomes with no downstream consumer
 
